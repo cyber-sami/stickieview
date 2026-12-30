@@ -118,11 +118,6 @@ input {
   letter-spacing: -0.2px;
 }
 
-.supporter-badge {
-  font-size: 13px;
-  title: 'Stickieview+ supporter';
-}
-
 .toolbar-btn {
   padding: 5px 10px;
   border-radius: 6px;
@@ -523,87 +518,9 @@ input {
 
 .modal-close:hover { color: #333; background: rgba(0,0,0,0.06); }
 
-/* Upgrade prompt */
-
-.upgrade-prompt {
-  position: relative;
-  background: #fff;
-  border-radius: 12px;
-  padding: 32px 36px;
-  max-width: 360px;
-  width: 90%;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-  text-align: center;
-  animation: slideUp 0.2s ease;
-}
-
 @keyframes slideUp {
   from { transform: translateY(16px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
-}
-
-.upgrade-icon { font-size: 32px; margin-bottom: 10px; }
-.upgrade-prompt h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
-.upgrade-prompt p { font-size: 14px; color: #555; margin-bottom: 20px; }
-
-.upgrade-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-}
-
-/* License modal */
-
-.license-modal {
-  position: relative;
-  background: #fff;
-  border-radius: 12px;
-  padding: 32px 36px;
-  max-width: 380px;
-  width: 90%;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-  animation: slideUp 0.2s ease;
-}
-
-.license-modal h3 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
-.license-modal p { font-size: 13px; color: #666; margin-bottom: 16px; }
-
-.license-input {
-  width: 100%;
-  padding: 10px 14px;
-  border: 1.5px solid #ddd;
-  border-radius: 8px;
-  font-size: 15px;
-  font-family: 'DM Mono', 'Courier New', monospace;
-  letter-spacing: 1px;
-  outline: none;
-  transition: border-color 0.15s;
-  margin-bottom: 12px;
-}
-
-.license-input:focus { border-color: #a07850; }
-
-.license-status {
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-
-.license-status.success { color: #27ae60; }
-.license-status.error { color: #c0392b; }
-.license-status.loading { color: #888; }
-
-.license-active-badge {
-  font-size: 14px;
-  font-weight: 600;
-  color: #27ae60;
-  margin-bottom: 4px;
-}
-
-.modal-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: flex-end;
-  margin-top: 4px;
 }
 
 /* Settings panel */
@@ -677,20 +594,6 @@ input {
 
 /* ── Buttons ────────────────────────────────────────────────────────────────── */
 
-.btn-primary {
-  padding: 8px 18px;
-  background: #a07850;
-  color: #fff;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  transition: background 0.15s, transform 0.1s;
-}
-
-.btn-primary:hover { background: #8a6440; }
-.btn-primary:active { transform: scale(0.97); }
-.btn-primary:disabled { opacity: 0.5; cursor: default; }
-
 .btn-secondary {
   padding: 8px 18px;
   background: #f0f0f0;
@@ -702,19 +605,6 @@ input {
 }
 
 .btn-secondary:hover { background: #e0e0e0; }
-
-.btn-danger {
-  padding: 8px 18px;
-  background: #fdecea;
-  color: #c0392b;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  border: 1px solid #f5c6c2;
-  transition: background 0.15s;
-}
-
-.btn-danger:hover { background: #fadbd8; }
 
 .btn-link {
   font-size: 13px;

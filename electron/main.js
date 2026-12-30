@@ -14,8 +14,6 @@ async function loadDeps() {
   Store = storeMod.default
   store = new Store({
     defaults: {
-      licenseKey: null,
-      isLicensed: false,
       storagePath: path.join(os.homedir(), 'Stickieview'),
       launchAtStartup: false,
       lastActiveBoard: null,
@@ -118,25 +116,6 @@ ipcMain.handle('set-storage-path', (_, newPath) => {
   return true
 })
 
-// ── License ─────────────────────────────────────────────────────────────────
-
-ipcMain.handle('save-license', (_, key) => {
-  store.set('licenseKey', key)
-  store.set('isLicensed', true)
-  return true
-})
-
-ipcMain.handle('get-license', () => ({
-  licenseKey: store.get('licenseKey'),
-  isLicensed: store.get('isLicensed'),
-}))
-
-ipcMain.handle('remove-license', () => {
-  store.set('licenseKey', null)
-  store.set('isLicensed', false)
-  return true
-})
-
 // ── Config ──────────────────────────────────────────────────────────────────
 
 ipcMain.handle('get-config', () => store.store)
@@ -162,23 +141,6 @@ ipcMain.handle('set-launch-at-startup', async (_, enabled) => {
 
 ipcMain.handle('open-external', (_, url) => {
   shell.openExternal(url)
-})
-
-// ── License validation ───────────────────────────────────────────────────────
-
-ipcMain.handle('validate-license', async (_, key) => {
-  try {
-    const res = await fetch('https://api.lemonsqueezy.com/v1/licenses/activate', {
-      method: 'POST',
-      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ license_key: key, instance_name: 'Stickieview' }),
-    })
-    const data = await res.json()
-    const valid = data?.activated === true || data?.data?.activated === true
-    return { valid, data }
-  } catch (err) {
-    return { valid: false, error: err.message }
-  }
 })
 
 // ── Auto-updater ─────────────────────────────────────────────────────────────

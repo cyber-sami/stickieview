@@ -1,16 +1,12 @@
 import { useState, useRef, useEffect } from 'react'
 import useBoardStore from '../store/boardStore'
 
-const FREE_TAB_LIMIT = 3
-
-export default function TabBar({ onUpgradePrompt }) {
-  const { boards, activeBoard, isLicensed, addBoard, removeBoard, renameBoard, setActiveBoard } = useBoardStore()
+export default function TabBar() {
+  const { boards, activeBoard, addBoard, removeBoard, renameBoard, setActiveBoard } = useBoardStore()
   const [renamingId, setRenamingId] = useState(null)
   const [renameValue, setRenameValue] = useState('')
   const [contextMenu, setContextMenu] = useState(null)
   const renameRef = useRef(null)
-
-  const canAddTab = isLicensed || boards.length < FREE_TAB_LIMIT
 
   useEffect(() => {
     if (renamingId) renameRef.current?.focus()
@@ -23,11 +19,6 @@ export default function TabBar({ onUpgradePrompt }) {
     window.addEventListener('click', close)
     return () => window.removeEventListener('click', close)
   }, [contextMenu])
-
-  const handleAddTab = () => {
-    if (canAddTab) addBoard()
-    else onUpgradePrompt()
-  }
 
   const startRename = (board, e) => {
     e?.stopPropagation()
@@ -86,8 +77,8 @@ export default function TabBar({ onUpgradePrompt }) {
         </div>
       ))}
 
-      <button className="tab-add-btn" onClick={handleAddTab} title={canAddTab ? 'Add board' : 'Upgrade to add more boards'}>
-        {canAddTab ? '+' : '🔒'}
+      <button className="tab-add-btn" onClick={() => addBoard()} title="Add board">
+        +
       </button>
 
       {contextMenu && (

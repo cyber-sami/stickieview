@@ -8,11 +8,6 @@ contextBridge.exposeInMainWorld('stickyAPI', {
   getStoragePath: () => ipcRenderer.invoke('get-storage-path'),
   setStoragePath: (p) => ipcRenderer.invoke('set-storage-path', p),
 
-  // License
-  saveLicense: (key) => ipcRenderer.invoke('save-license', key),
-  getLicense: () => ipcRenderer.invoke('get-license'),
-  removeLicense: () => ipcRenderer.invoke('remove-license'),
-
   // Config
   getConfig: () => ipcRenderer.invoke('get-config'),
   setConfig: (key, value) => ipcRenderer.invoke('set-config', key, value),
@@ -20,9 +15,6 @@ contextBridge.exposeInMainWorld('stickyAPI', {
 
   // Shell
   openExternal: (url) => ipcRenderer.invoke('open-external', url),
-
-  // License validation
-  validateLicense: (key) => ipcRenderer.invoke('validate-license', key),
 
   // Auto-update
   onUpdateAvailable: (cb) => ipcRenderer.on('update-available', cb),

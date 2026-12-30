@@ -16,15 +16,13 @@ function debounceAutosave(boards) {
 const useBoardStore = create((set, get) => ({
   boards: [],
   activeBoard: null,
-  isLicensed: false,
   config: {},
 
   // ── Init ──────────────────────────────────────────────────────────────────
 
   loadFromDisk: async () => {
-    const [boards, license, config] = await Promise.all([
+    const [boards, config] = await Promise.all([
       window.stickyAPI.loadBoards(),
-      window.stickyAPI.getLicense(),
       window.stickyAPI.getConfig(),
     ])
 
@@ -49,7 +47,6 @@ const useBoardStore = create((set, get) => ({
     set({
       boards: sorted,
       activeBoard: active?.id || null,
-      isLicensed: license.isLicensed || false,
       config,
     })
   },
@@ -182,18 +179,6 @@ const useBoardStore = create((set, get) => ({
       )
       return { boards }
     })
-  },
-
-  // ── License ───────────────────────────────────────────────────────────────
-
-  setLicensed: (key) => {
-    window.stickyAPI.saveLicense(key)
-    set({ isLicensed: true })
-  },
-
-  removeLicense: () => {
-    window.stickyAPI.removeLicense()
-    set({ isLicensed: false })
   },
 
   // ── Config ─────────────────────────────────────────────────────────────────

@@ -10,8 +10,8 @@ const BACKGROUNDS = [
   { id: 'linen', label: '🧵 Linen' },
 ]
 
-export default function Toolbar({ onUpgradePrompt, onOpenLicense, onOpenSettings }) {
-  const { boards, activeBoard: activeBoardId, isLicensed, addNote, setBackground } = useBoardStore()
+export default function Toolbar({ onOpenSettings }) {
+  const { boards, activeBoard: activeBoardId, addNote, setBackground } = useBoardStore()
   const [bgPickerOpen, setBgPickerOpen] = useState(false)
 
   const activeBoard = boards.find(b => b.id === activeBoardId)
@@ -30,11 +30,10 @@ export default function Toolbar({ onUpgradePrompt, onOpenLicense, onOpenSettings
       <div className="toolbar-left no-drag">
         <span className="app-logo">📌</span>
         <span className="app-name">Stickieview</span>
-        {isLicensed && <span className="supporter-badge" title="Stickieview+ supporter">⭐</span>}
       </div>
 
       <div className="toolbar-center no-drag">
-        <TabBar onUpgradePrompt={onUpgradePrompt} />
+        <TabBar />
       </div>
 
       <div className="toolbar-right no-drag">
